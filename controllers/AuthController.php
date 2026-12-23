@@ -150,7 +150,7 @@ class AuthController extends BaseController
         }
 
         $currentUser = User::getCurrentUser();
-        if (($currentUser['role'] ?? '') === 'admin' && !empty($_GET['user_id'])) {
+        if (($currentUser['raw_role'] ?? '') === 'admin' && !empty($_GET['user_id'])) {
             $targetId = (int)$_GET['user_id'];
             $targetTier = ($_GET['tier'] ?? 'pro') === 'free' ? 'free' : 'pro';
             User::updateTier($targetId, $targetTier);

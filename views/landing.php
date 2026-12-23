@@ -52,20 +52,20 @@
         <div class="hero-content">
             <div class="hero-badge">
                 <span class="badge-dot"></span>
-                <span>PLATFORM PRAKTIK BUSINESS INTELLIGENCE & DATA ANALYTICS</span>
+                <span>MEMBUAT LAPORAN DARI KACAMATA USER &amp; PENGAMBIL KEPUTUSAN</span>
             </div>
             <h1 class="hero-title">
-                Kuasai Pengolahan Data Bisnis dari <span class="text-cyan">Tabel Dasar</span> hingga <span class="text-lime">Visual Keputusan</span>.
+                Ubah Data Mentah Menjadi <span class="text-cyan">Laporan Jelas</span> yang Siap Diputuskan <span class="text-lime">User &amp; Manajemen</span>.
             </h1>
             <p class="hero-lead">
-                Pelajari <strong>Power BI</strong>, <strong>Excel</strong>, <strong>SQL</strong>, <strong>Java OOP</strong>, hingga <strong>HTML, CSS & Bootstrap</strong> langsung pada kasus kerja nyata. Terstruktur rapi, tanpa teori berbelit, dan 100% aplikatif.
+                Bukan sekadar menghafal rumus atau kode. Pelajari cara merancang laporan yang benar-benar dibutuhkan pembaca melalui <strong>Excel</strong>, <strong>SQL</strong>, dan <strong>Power BI</strong> — mulai dari merapikan data hingga dashboard eksekutif.
             </p>
             <div class="hero-buttons">
-                <a class="button button-primary button-lg" href="#modul-section">
-                    Jelajahi Semua Modul (<?= (int)$totalLessonsCount ?> Materi)
+                <a class="button button-primary button-lg" href="<?= page_url('register') ?>">
+                    Daftar Email · Mulai Trial Gratis
                 </a>
-                <a class="button button-secondary button-lg" href="<?= page_url('quest') ?>">
-                    ⚡ Coba SQL Quest Arena
+                <a class="button button-secondary button-lg" href="#paket-section">
+                    Lihat Silabus &amp; Kelas Private
                 </a>
             </div>
 

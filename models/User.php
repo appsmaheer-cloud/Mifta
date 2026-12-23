@@ -59,6 +59,13 @@ class User
         return $stmt->execute([$tier, $id]);
     }
 
+    public static function getAllUsers(): array
+    {
+        $pdo = Database::getConnection();
+        $stmt = $pdo->query("SELECT id, name, email, role, tier, created_at FROM users ORDER BY id DESC");
+        return $stmt->fetchAll();
+    }
+
     public static function getInitials(string $name): string
     {
         $words = preg_split('/\s+/', trim($name));

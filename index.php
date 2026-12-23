@@ -92,6 +92,12 @@ switch ($page) {
     case 'admin_courses':
         (new \App\Controllers\AdminController())->courses();
         break;
+    case 'admin_users':
+        (new \App\Controllers\AdminController())->users();
+        break;
+    case 'admin_users_tier':
+        (new \App\Controllers\AdminController())->updateUserTier();
+        break;
     case 'admin_courses_create':
         (new \App\Controllers\AdminController())->createCourse();
         break;

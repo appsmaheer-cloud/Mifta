@@ -4,7 +4,10 @@
         <h2>Kelola Kursus</h2>
         <p>Manajemen data kursus yang tersedia di Lensa LMS.</p>
     </div>
-    <a class="button button-primary" href="<?= page_url('admin_courses_create') ?>">+ Tambah Kursus</a>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="button button-quiet" href="<?= page_url('admin_users') ?>">👥 Kelola Member (Trial/Pro)</a>
+        <a class="button button-primary" href="<?= page_url('admin_courses_create') ?>">+ Tambah Kursus</a>
+    </div>
 </section>
 
 <section class="panel">
