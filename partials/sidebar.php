@@ -5,7 +5,8 @@ $navItems = [
     ['page' => 'catalog', 'label' => 'Katalog Program', 'mark' => '02', 'permission' => 'catalog.view'],
     ['page' => 'course', 'label' => 'Silabus Kursus', 'mark' => '03', 'permission' => 'progress.view'],
     ['page' => 'quest', 'label' => 'SQL Quest Arena', 'mark' => '04', 'permission' => 'learning.view'],
-    ['page' => 'lab', 'label' => 'Lab Interaktif', 'mark' => '05', 'permission' => 'learning.view'],
+    ['page' => 'visual_studio', 'label' => 'Visual Studio', 'mark' => '05', 'permission' => 'learning.view'],
+    ['page' => 'lab', 'label' => 'Lab Interaktif', 'mark' => '06', 'permission' => 'learning.view'],
 ];
 ?>
 <aside class="sidebar" id="app-sidebar" aria-label="Navigasi utama">
@@ -30,8 +31,8 @@ $navItems = [
                 <a class="nav-item <?= $page === 'cv' ? 'is-active' : '' ?>"
                    href="<?= page_url('cv') ?>"
                    <?= $page === 'cv' ? 'aria-current="page"' : '' ?>>
-                    <span class="nav-index">06</span>
-                    <span>CV Privat (PDF)</span>
+                    <span class="nav-index">07</span>
+                    <span>Profil Owner / CV</span>
                 </a>
             <?php endif; ?>
         </nav>
@@ -52,10 +53,10 @@ $navItems = [
         
         <?php if (!empty($currentUser['is_logged_in'])): ?>
             <div style="display: flex; gap: 6px;">
-                <?php if (($currentUser['tier'] ?? 'free') === 'pro'): ?>
-                    <a href="<?= page_url('upgrade_tier', ['tier' => 'free', 'redirect' => $page ?? 'catalog']) ?>" style="font-size: 11px; color: var(--text-muted); text-decoration: underline;">Simulasi Free</a>
+                <?php if (($currentUser['raw_role'] ?? '') === 'admin'): ?>
+                    <a href="<?= page_url('admin_users') ?>" style="font-size: 11px; color: var(--primary); font-weight: 600; text-decoration: underline;">Kelola Member</a>
                 <?php else: ?>
-                    <a href="<?= page_url('upgrade_tier', ['tier' => 'pro', 'redirect' => $page ?? 'catalog']) ?>" style="font-size: 11px; color: var(--primary); font-weight: 700; text-decoration: underline;">⚡ Buka PRO</a>
+                    <a href="<?= page_url('landing') ?>#paket-section" style="font-size: 11px; color: var(--primary); font-weight: 600; text-decoration: underline;">Daftar PRO / Private</a>
                 <?php endif; ?>
                 <span style="color: var(--border-medium);">·</span>
                 <a href="<?= page_url('logout') ?>" style="font-size: 11px; color: var(--danger, #ef4444);">Keluar</a>

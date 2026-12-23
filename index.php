@@ -128,6 +128,9 @@ switch ($page) {
     case 'quest':
         (new \App\Controllers\QuestController())->workspace();
         break;
+    case 'visual_studio':
+        (new \App\Controllers\VisualController())->index();
+        break;
     case 'lab':
         (new \App\Controllers\LabController())->index();
         break;

@@ -33,11 +33,11 @@
         </a>
 
         <nav class="public-nav-links">
-            <a href="#hero-section">Beranda</a>
-            <a href="#modul-section">Semua Modul</a>
-            <a href="#metode-section">Metodologi</a>
-            <a href="#quest-section">SQL Quest Arena</a>
-            <a href="<?= page_url('catalog') ?>">Katalog Kursus</a>
+            <a href="#roadmap-section">Roadmap</a>
+            <a href="#dataset-section">Dataset &amp; Role</a>
+            <a href="<?= page_url('visual_studio') ?>">Visual Studio</a>
+            <a href="<?= page_url('catalog') ?>">Katalog</a>
+            <a href="#paket-section">Paket &amp; Private</a>
         </nav>
 
         <div class="public-nav-actions">
@@ -336,6 +336,47 @@
                 <div class="pillar-icon">⚡</div>
                 <h3>Interaktif & Berjenjang</h3>
                 <p>Setiap modul memiliki checkpoint pemahaman mandiri dan Lesson Player yang dapat melacak progres pembelajaran Anda secara rapi.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Roadmap Menjadi Data Analyst (End-to-End -> BI Tools) -->
+<section class="landing-section" id="roadmap-section" style="background: var(--bg-surface-alt, #f8fafc); border-top: 1px solid var(--border-subtle, #e2e8f0); border-bottom: 1px solid var(--border-subtle, #e2e8f0);">
+    <div class="landing-container">
+        <div class="section-intro">
+            <p class="eyebrow text-cyan">ROADMAP DATA ANALYST (DARI KACAMATA USER)</p>
+            <h2>Urutan Belajar: Bisa Apa Dulu Sebelum Masuk ke Tools BI</h2>
+            <p>Supaya tidak bingung di awal, kuasai fondasi data dan cara memilih visual terlebih dahulu sebelum membangun dashboard di <strong>Power BI, Tableau, atau Looker Studio</strong>.</p>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:14px;">
+            <div class="pillar-card">
+                <div style="font-size:11px;font-weight:600;color:#0284c7;margin-bottom:6px;">TAHAP 1 · MENGERTI DATA</div>
+                <h3 style="margin:0 0 6px;font-size:16px;">Excel Fondasi</h3>
+                <p style="font-size:13px;margin:0;">Rapikan tabel mentah, validasi input bebas salah ketik, rumus lookup, dan rekap otomatis tanpa copy-paste.</p>
+            </div>
+            <div class="pillar-card">
+                <div style="font-size:11px;font-weight:600;color:#0284c7;margin-bottom:6px;">TAHAP 2 · MENGOLAH DATA</div>
+                <h3 style="margin:0 0 6px;font-size:16px;">SQL Query</h3>
+                <p style="font-size:13px;margin:0;">Ambil data lintas tabel (<code>JOIN</code>), hitung KPI (<code>GROUP BY</code>), dan temukan anomali langsung dari database.</p>
+            </div>
+            <div class="pillar-card">
+                <div style="font-size:11px;font-weight:600;color:#059669;margin-bottom:6px;">TAHAP 3 · MENGERTI VISUAL</div>
+                <h3 style="margin:0 0 6px;font-size:16px;">LensaVisual Studio</h3>
+                <p style="font-size:13px;margin:0 0 10px;">Praktik ala RAWGraphs.io: pilih grafik tepat untuk perbandingan, tren, komposisi, &amp; korelasi.</p>
+                <a href="<?= page_url('visual_studio') ?>" style="font-size:12.5px;color:#0284c7;font-weight:600;text-decoration:none;">Coba Visual Studio →</a>
+            </div>
+            <div class="pillar-card">
+                <div style="font-size:11px;font-weight:600;color:#6366f1;margin-bottom:6px;">TAHAP 4 · BI TOOLS</div>
+                <h3 style="margin:0 0 6px;font-size:16px;">Power BI · Tableau · Looker</h3>
+                <p style="font-size:13px;margin:0;">Susun dashboard eksekutif 1 halaman: pilih <strong>Power BI</strong> (ekosistem Microsoft), <strong>Tableau</strong> (eksplorasi visual), atau <strong>Looker Studio</strong> (Google Sheets/web).</p>
+            </div>
+            <div class="pillar-card">
+                <div style="font-size:11px;font-weight:600;color:#d97706;margin-bottom:6px;">TAHAP 5 · STUDI KASUS</div>
+                <h3 style="margin:0 0 6px;font-size:16px;">Kelas Private</h3>
+                <p style="font-size:13px;margin:0 0 10px;">Bangun laporan nyata sesuai bisnis &amp; jabatan perusahaan Anda bersama Owner.</p>
+                <a href="#paket-section" style="font-size:12.5px;color:#0284c7;font-weight:600;text-decoration:none;">Lihat Paket Private →</a>
             </div>
         </div>
     </div>
