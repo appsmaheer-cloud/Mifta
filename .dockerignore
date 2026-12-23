@@ -1,0 +1,16 @@
+.git
+.env
+.env.*
+!.env.example
+storage/
+scratch/
+*.log
+*.md
+*.pptx
+*.zip
+*.rar
+*.pdf
+*.py
+Dockerfile
+docker-compose.yml
+.dockerignore

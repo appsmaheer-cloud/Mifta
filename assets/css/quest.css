@@ -1,0 +1,821 @@
+/* SQL Workspace Styles - Lensa Laporan Theme */
+
+.quest-body {
+    background-color: var(--sand-50);
+    color: var(--navy-950);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: var(--font-body);
+}
+
+/* Header */
+.quest-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 32px;
+    background-color: var(--navy-950);
+    color: var(--white);
+    height: 70px;
+    flex-shrink: 0;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.header-divider {
+    width: 1px;
+    height: 30px;
+    background: var(--slate-700);
+}
+.logo-area h1 {
+    font-family: var(--font-display);
+    font-size: 16px;
+    margin: 0;
+    color: var(--white);
+}
+.logo-area small {
+    font-size: 12px;
+    color: var(--cyan-500);
+}
+
+.language-tabs {
+    display: flex;
+    gap: 12px;
+}
+.language-tabs button {
+    font-family: var(--font-body);
+    padding: 6px 16px;
+    border: 1px solid var(--slate-700);
+    border-radius: 20px;
+    background: transparent;
+    color: var(--slate-300);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    transition: all 0.2s;
+}
+.language-tabs button:hover {
+    border-color: var(--slate-300);
+    color: var(--white);
+}
+.language-tabs button.active {
+    background-color: var(--cyan-500);
+    color: var(--navy-950);
+    border-color: var(--cyan-500);
+}
+
+.user-stats {
+    display: flex;
+    gap: 12px;
+    font-size: 13px;
+}
+.xp-badge, .role-badge {
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+.xp-badge { 
+    background: rgba(182, 242, 58, 0.1);
+    color: var(--lime-500);
+    border: 1px solid rgba(182, 242, 58, 0.2);
+}
+.role-badge {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Workspace Layout */
+.quest-workspace {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* Sidebar */
+.quest-sidebar {
+    width: 300px;
+    background-color: var(--white);
+    border-right: 1px solid var(--slate-150);
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    overflow-y: auto;
+}
+.sidebar-header h3 {
+    font-family: var(--font-display);
+    font-size: 16px;
+    margin-bottom: 24px;
+    color: var(--navy-950);
+}
+
+.sidebar-dropdown {
+    margin-bottom: 24px;
+}
+.sidebar-dropdown label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--slate-600);
+    margin-bottom: 8px;
+}
+.sidebar-dropdown select {
+    width: 100%;
+    border: 1px solid var(--slate-150);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 14px;
+    background: var(--sand-50);
+    padding: 10px;
+    color: var(--navy-950);
+    outline: none;
+}
+.sidebar-dropdown select:focus {
+    box-shadow: var(--focus-ring);
+    border-color: var(--cyan-500);
+}
+
+.sidebar-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 24px;
+    background: var(--sand-50);
+    padding: 4px;
+    border-radius: var(--radius-sm);
+}
+.sidebar-tabs button {
+    flex: 1;
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--slate-600);
+    cursor: pointer;
+    padding: 6px;
+    transition: all 0.2s;
+}
+.sidebar-tabs button.active {
+    background: var(--white);
+    color: var(--navy-950);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.hint-box {
+    background-color: var(--cyan-100);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin-bottom: 24px;
+}
+.hint-box p { color: var(--navy-950); font-weight: 700; font-size: 13px; margin-bottom: 6px;}
+.hint-box small { font-size: 12px; color: var(--navy-800); line-height: 1.5; display: block;}
+
+/* Table Schema Card */
+.table-schema-card {
+    background: var(--white);
+    border: 1px solid var(--slate-150);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin-bottom: 16px;
+    transition: all 0.2s;
+}
+.table-schema-card.is-target {
+    border-color: var(--cyan-500);
+    box-shadow: 0 4px 12px rgba(0, 194, 215, 0.1);
+}
+.table-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+.table-card-header h4 {
+    font-size: 15px;
+    color: var(--navy-950);
+    font-family: var(--font-display);
+}
+.table-card-header h4 span {
+    font-size: 12px;
+    color: var(--slate-600);
+    font-weight: 400;
+    font-family: var(--font-body);
+}
+.badge-target {
+    background: var(--cyan-500);
+    color: var(--navy-950);
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+.table-desc {
+    font-size: 13px;
+    color: var(--slate-600);
+    margin-bottom: 16px;
+    line-height: 1.5;
+}
+.table-card-actions {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+.table-card-actions button {
+    font-family: var(--font-body);
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    border: none;
+    transition: all 0.2s;
+}
+.table-card-actions button.btn-select {
+    background: var(--navy-950);
+    color: var(--white);
+}
+.table-card-actions button.btn-select:hover {
+    background: var(--navy-800);
+}
+.table-card-actions button.btn-name {
+    background: var(--sand-50);
+    color: var(--navy-950);
+}
+.table-card-actions button.btn-name:hover {
+    background: var(--slate-150);
+}
+.column-list {
+    list-style: none;
+    font-size: 13px;
+    border-top: 1px solid var(--slate-150);
+    padding-top: 12px;
+}
+.column-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+}
+.col-name { font-weight: 600; color: var(--navy-800); }
+.col-type { color: var(--slate-300); font-size: 11px; }
+
+/* Main Content Area */
+.quest-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    gap: 16px;
+    overflow: hidden;
+}
+
+/* Top Mission Panel */
+.mission-panel {
+    display: flex;
+    gap: 16px;
+    flex-shrink: 0;
+}
+
+.story-box {
+    flex: 1.5;
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+}
+.story-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+.episode-badge {
+    background: var(--navy-950);
+    color: var(--cyan-500);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+.story-header h3 { 
+    font-size: 18px; 
+    font-family: var(--font-display);
+    margin: 0;
+}
+
+.dialog-area {
+    display: flex;
+    gap: 16px;
+}
+.avatar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+.avatar-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--cyan-100);
+    color: var(--navy-950);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-family: var(--font-display);
+    font-weight: 700;
+}
+.avatar small {
+    font-size: 10px;
+    text-align: center;
+    font-weight: 700;
+    color: var(--slate-600);
+    width: 60px;
+}
+.bubble {
+    position: relative;
+    background: var(--sand-50);
+    border-radius: 12px;
+    border-top-left-radius: 0;
+    padding: 12px 16px;
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--navy-950);
+}
+
+.target-box {
+    flex: 1;
+    background: var(--navy-950);
+    color: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+}
+.target-header h4 {
+    color: var(--cyan-500);
+    font-size: 13px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+}
+.target-header p {
+    font-size: 14px;
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+.hint-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.hint-item {
+    background: var(--navy-800);
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    line-height: 1.4;
+}
+.hint-item span { 
+    font-weight: 700; 
+    color: var(--lime-500); 
+    display: block; 
+    margin-bottom: 4px; 
+}
+.hint-item code {
+    background: var(--navy-950);
+    color: var(--cyan-500);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Fira Code', monospace;
+    font-size: 12px;
+}
+
+/* Bottom Editor and Result Grid */
+.editor-result-grid {
+    display: flex;
+    gap: 24px;
+    flex: 1;
+    overflow: hidden;
+}
+
+.editor-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    padding: 0; /* Override .panel if needed */
+    overflow: hidden;
+}
+
+.editor-toolbar {
+    background: var(--sand-50);
+    padding: 12px 20px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    border-bottom: 1px solid var(--slate-150);
+}
+.editor-toolbar span {
+    color: var(--slate-600);
+    font-size: 13px;
+    font-weight: 700;
+}
+.helper-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.helper-btn {
+    background: var(--white);
+    color: var(--navy-950);
+    border: 1px solid var(--slate-150);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-family: 'Fira Code', monospace;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.helper-btn:hover { 
+    background: var(--cyan-50);
+    border-color: var(--cyan-500);
+    color: var(--cyan-500);
+}
+
+.editor-header {
+    background: var(--navy-950);
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.tab-title {
+    color: var(--white);
+    font-family: 'Fira Code', monospace;
+    font-size: 13px;
+}
+.editor-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.editor-container {
+    flex: 1;
+    display: flex;
+    background: var(--navy-950);
+}
+.line-numbers {
+    width: 40px;
+    background: var(--navy-800);
+    color: var(--slate-300);
+    text-align: right;
+    padding: 16px 12px;
+    font-family: 'Fira Code', monospace;
+    font-size: 14px;
+    border-right: 1px solid var(--slate-700);
+}
+.sql-textarea {
+    flex: 1;
+    background: transparent;
+    color: #e2e8f0;
+    border: none;
+    padding: 16px;
+    font-family: 'Fira Code', monospace;
+    font-size: 15px;
+    resize: none;
+    outline: none;
+    line-height: 1.6;
+}
+
+.result-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    padding: 0;
+    overflow: hidden;
+}
+
+.result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--sand-50);
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--slate-150);
+}
+.result-tabs {
+    display: flex;
+    gap: 16px;
+}
+.result-tabs button {
+    background: transparent;
+    border: none;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--slate-600);
+    cursor: pointer;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+}
+.result-tabs button.active {
+    color: var(--navy-950);
+    border-bottom-color: var(--cyan-500);
+}
+.result-meta {
+    font-size: 13px;
+    color: var(--slate-600);
+    font-weight: 500;
+}
+
+.result-content {
+    flex: 1;
+    padding: 20px;
+    overflow: auto;
+}
+
+.empty-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--slate-300);
+    font-size: 15px;
+}
+
+/* Success Message styling */
+.success-msg {
+    background: var(--cyan-100);
+    border-left: 4px solid var(--cyan-500);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin-bottom: 24px;
+}
+.success-msg h4 { color: var(--navy-950); margin-bottom: 8px; font-size: 14px;}
+.success-msg p { font-size: 13px; color: var(--navy-800); margin-bottom: 16px;}
+.success-actions {
+    display: flex;
+    gap: 12px;
+}
+.success-actions button {
+    background: var(--white);
+    color: var(--navy-950);
+    border: 1px solid var(--slate-150);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.success-actions button.btn-primary {
+    background: var(--cyan-500);
+    border-color: var(--cyan-500);
+}
+
+/* Result Table */
+.result-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+.result-table th, .result-table td {
+    border: 1px solid var(--slate-150);
+    padding: 12px;
+    text-align: left;
+}
+.result-table th {
+    background: var(--sand-50);
+    font-weight: 700;
+    color: var(--navy-950);
+}
+.result-table tbody tr:hover {
+    background: var(--cyan-100);
+}
+.error-msg {
+    color: var(--danger);
+    font-weight: 600;
+    background: #fef2f2;
+    padding: 16px;
+    border-left: 4px solid var(--danger);
+    border-radius: var(--radius-sm);
+}
+
+/* Target Expected Result Table */
+.target-table-wrapper {
+    margin-top: 8px;
+    background: var(--navy-950);
+    border: 1px solid var(--navy-700);
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+}
+.target-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    font-family: 'Fira Code', monospace;
+    text-align: left;
+    color: var(--slate-300);
+}
+.target-table th, .target-table td {
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--navy-800);
+}
+.target-table th {
+    background: var(--navy-800);
+    color: var(--cyan-500);
+    font-weight: 600;
+}
+.target-table tbody tr:last-child td {
+    border-bottom: none;
+}
+.target-table tbody tr:hover {
+    background: var(--navy-800);
+}
+
+/* ==========================================================================
+   Putih Cerah & Clean Ergonomic Dark Modes for SQL Quest
+   ========================================================================== */
+
+/* Light Mode (Putih Cerah) Header & Components */
+:root,
+[data-theme="light"] {
+    --quest-header-bg: #ffffff;
+    --quest-header-text: #0f172a;
+    --quest-header-border: #e2e8f0;
+}
+
+.quest-header {
+    background-color: var(--quest-header-bg, #ffffff);
+    color: var(--quest-header-text, #0f172a);
+    border-bottom: 1px solid var(--quest-header-border, #e2e8f0);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+.quest-header .logo-area h1 {
+    color: var(--text-primary);
+}
+.quest-header .header-divider {
+    background: var(--border-subtle);
+}
+.quest-header .language-tabs button {
+    border-color: var(--border-subtle);
+    color: var(--text-secondary);
+}
+.quest-header .language-tabs button:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+.quest-header .language-tabs button.active {
+    background-color: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+}
+.quest-header .role-badge {
+    background: var(--bg-surface-muted);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+}
+
+.quest-body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+}
+.quest-sidebar {
+    background-color: var(--bg-surface);
+    border-color: var(--border-subtle);
+}
+.quest-sidebar .sidebar-header h3 {
+    color: var(--text-primary);
+}
+.quest-sidebar select {
+    background: var(--bg-surface-muted);
+    border-color: var(--border-subtle);
+    color: var(--text-primary);
+}
+.table-schema-card {
+    background: var(--bg-surface);
+    border-color: var(--border-subtle);
+}
+.table-card-header h4 {
+    color: var(--text-primary);
+}
+.table-desc {
+    color: var(--text-secondary);
+}
+.table-card-actions button.btn-select {
+    background: var(--primary);
+    color: #ffffff;
+}
+.table-card-actions button.btn-select:hover {
+    background: var(--primary-hover);
+}
+.table-card-actions button.btn-name {
+    background: var(--bg-surface-muted);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+}
+
+.story-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-sm);
+}
+.story-header h3 {
+    color: var(--text-primary);
+}
+.dialog-area .bubble {
+    background: var(--bg-surface-muted);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+}
+.dialog-area .avatar small {
+    color: var(--text-muted);
+}
+.dialog-area .avatar-circle {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.editor-box, .result-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+.editor-toolbar, .result-toolbar {
+    background: var(--bg-surface-soft);
+    border-bottom: 1px solid var(--border-subtle);
+}
+.editor-toolbar span, .result-toolbar span {
+    color: var(--text-secondary);
+}
+.helper-btn {
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    border-color: var(--border-subtle);
+}
+.helper-btn:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.result-table th {
+    background: var(--bg-surface-muted);
+    color: var(--text-primary);
+    border-color: var(--border-subtle);
+}
+.result-table td {
+    color: var(--text-primary);
+    border-color: var(--border-subtle);
+}
+.result-table tbody tr:hover {
+    background: var(--primary-light);
+}
+
+/* Clean Dark Mode (Tidak Sakit Mata) */
+[data-theme="dark"] {
+    --quest-header-bg: #0d131f;
+    --quest-header-text: #f1f5f9;
+    --quest-header-border: #1e2838;
+}
+
+[data-theme="dark"] .quest-header {
+    background-color: var(--quest-header-bg);
+    color: var(--quest-header-text);
+    border-bottom-color: var(--quest-header-border);
+}
+[data-theme="dark"] .quest-header .language-tabs button.active {
+    background-color: var(--primary);
+    color: #0b0f19;
+}
+[data-theme="dark"] .quest-header .role-badge {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--border-subtle);
+    color: var(--text-secondary);
+}
+[data-theme="dark"] .target-box {
+    background: #0d131f;
+    border: 1px solid #1e2838;
+}
+[data-theme="dark"] .hint-item {
+    background: #141c2b;
+}
+[data-theme="dark"] .hint-item code {
+    background: #0b0f19;
+}
+[data-theme="dark"] .result-table td {
+    color: var(--text-secondary);
+}
+[data-theme="dark"] .empty-state p {
+    color: var(--text-muted);
+}
+

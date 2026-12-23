@@ -1,0 +1,49 @@
+services:
+  lensa_db:
+    image: mariadb:10.11
+    container_name: lensa_db
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_NAME:-lensa_lms}
+      MARIADB_USER: ${DB_USER:-lensa_app}
+      MARIADB_PASSWORD: ${DB_PASS}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASS}
+      TZ: Asia/Jakarta
+    volumes:
+      - lensa_db_data:/var/lib/mysql
+    networks:
+      - lensa_internal
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    ports:
+      - "127.0.0.1:3307:3306"
+
+  lensa_app:
+    build: .
+    container_name: lensa_app
+    restart: unless-stopped
+    depends_on:
+      lensa_db:
+        condition: service_healthy
+    env_file:
+      - .env
+    volumes:
+      - lensa_logs:/var/www/html/storage/logs
+    networks:
+      - lensa_internal
+      - npm_proxy
+
+volumes:
+  lensa_db_data:
+  lensa_logs:
+
+networks:
+  lensa_internal:
+    driver: bridge
+  npm_proxy:
+    external: true
+    # Sesuaikan NPM_NETWORK di .env dengan nama network container `npm` di VPS
+    name: ${NPM_NETWORK:-npm_default}

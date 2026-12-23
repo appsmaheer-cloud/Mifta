@@ -1,0 +1,162 @@
+/* ==========================================================================
+   Design Tokens - LensaLaporan Design System
+   Putih Cerah (Light Mode) & Clean Dark (Ergonomic, "Tidak Sakit Mata")
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+    /* Base Surfaces - Putih Cerah */
+    --bg-page: #f8fafc;
+    --bg-surface: #ffffff;
+    --bg-surface-elevated: #ffffff;
+    --bg-surface-muted: #f1f5f9;
+    --bg-surface-soft: #f8fafc;
+    --bg-hero: #ffffff;
+
+    /* Borders */
+    --border-subtle: #e2e8f0;
+    --border-medium: #cbd5e1;
+    --border-strong: #94a3b8;
+
+    /* Text Hierarchy */
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    --text-faint: #94a3b8;
+    --text-on-accent: #ffffff;
+
+    /* Brand Accents - Clean, modern, eye-friendly */
+    --primary: #0284c7;        /* Clean Sky Blue */
+    --primary-hover: #0369a1;
+    --primary-light: #e0f2fe;
+    --signal: #059669;         /* Fresh Emerald / Mint - not blinding neon */
+    --signal-hover: #047857;
+    --signal-light: #d1fae5;
+    --accent: #6366f1;
+    --danger: #ef4444;
+
+    /* Sidebar - Clean Bright White */
+    --sidebar-bg: #ffffff;
+    --sidebar-border: #e2e8f0;
+    --sidebar-text: #475569;
+    --sidebar-text-active: #0284c7;
+    --sidebar-item-active-bg: #f0f9ff;
+    --sidebar-item-hover-bg: #f8fafc;
+    --sidebar-label: #64748b;
+
+    /* Topbar */
+    --topbar-bg: rgba(255, 255, 255, 0.94);
+    --topbar-border: #e2e8f0;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.05);
+    --shadow-lg: 0 12px 30px rgba(15, 23, 42, 0.07);
+
+    /* Legacy Token Aliases for 100% Backward Compatibility */
+    --navy-950: #0f172a;
+    --navy-800: #1e293b;
+    --cyan-500: #0284c7;
+    --cyan-100: #e0f2fe;
+    --lime-500: #059669;
+    --sand-50: #ffffff;
+    --white: #ffffff;
+    --slate-700: #334155;
+    --slate-600: #64748b;
+    --slate-300: #cbd5e1;
+    --slate-150: #e2e8f0;
+    --slate-100: #f1f5f9;
+
+    --focus-ring: 0 0 0 3px rgba(2, 132, 199, 0.22);
+}
+
+[data-theme="dark"] {
+    /* Base Surfaces - Clean Dark (Ergonomic twilight slate, "tidak sakit mata") */
+    --bg-page: #0b0f19;
+    --bg-surface: #141c2b;
+    --bg-surface-elevated: #1a2436;
+    --bg-surface-muted: #1e293b;
+    --bg-surface-soft: #162030;
+    --bg-hero: #141c2b;
+
+    /* Borders */
+    --border-subtle: #232e42;
+    --border-medium: #2e3d55;
+    --border-strong: #475569;
+
+    /* Text Hierarchy */
+    --text-primary: #f1f5f9;   /* Soft off-white, anti-glare */
+    --text-secondary: #94a3b8; /* Comfortable muted readability */
+    --text-muted: #64748b;
+    --text-faint: #475569;
+    --text-on-accent: #0b0f19;
+
+    /* Brand Accents - Soothing, clean, zero eye strain */
+    --primary: #38bdf8;        /* Soft sky blue */
+    --primary-hover: #7dd3fc;
+    --primary-light: rgba(56, 189, 248, 0.14);
+    --signal: #34d399;         /* Soft mint / emerald */
+    --signal-hover: #6ee7b7;
+    --signal-light: rgba(52, 211, 153, 0.14);
+    --accent: #818cf8;
+    --danger: #f87171;
+
+    /* Sidebar - Velvety Clean Dark */
+    --sidebar-bg: #0d131f;
+    --sidebar-border: #1e2838;
+    --sidebar-text: #94a3b8;
+    --sidebar-text-active: #38bdf8;
+    --sidebar-item-active-bg: #162234;
+    --sidebar-item-hover-bg: #121a27;
+    --sidebar-label: #64748b;
+
+    /* Topbar */
+    --topbar-bg: rgba(13, 19, 31, 0.94);
+    --topbar-border: #1e2838;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.45);
+
+    /* Legacy Token Aliases for Dark Mode */
+    --navy-950: #f1f5f9;
+    --navy-800: #232e42;
+    --cyan-500: #38bdf8;
+    --cyan-100: rgba(56, 189, 248, 0.14);
+    --lime-500: #34d399;
+    --sand-50: #141c2b;
+    --white: #141c2b;
+    --slate-700: #94a3b8;
+    --slate-600: #94a3b8;
+    --slate-300: #475569;
+    --slate-150: #232e42;
+    --slate-100: #1a2436;
+
+    --focus-ring: 0 0 0 3px rgba(56, 189, 248, 0.25);
+}
+
+/* Common Layout Tokens */
+:root {
+    --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+    --font-body: "Manrope", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", "Fira Code", monospace;
+
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 64px;
+
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-full: 9999px;
+
+    --sidebar-width: 264px;
+    --topbar-height: 80px;
+    --content-max: 1440px;
+}

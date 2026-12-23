@@ -1,0 +1,254 @@
+/* ==========================================================================
+   LAB INTERAKTIF & LIVE FORM STYLING
+   Lensa LMS - Design Tokens & Structured Component System
+   ========================================================================== */
+
+/* Split Layout: Form di kiri, Live Preview di kanan */
+.split-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 28px;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .split-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Sticky Preview Container */
+.sticky-preview {
+    position: sticky;
+    top: 24px;
+}
+
+.preview-badge-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.live-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--cyan-500, #0284c7);
+    background: rgba(2, 132, 199, 0.1);
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(2, 132, 199, 0.2);
+}
+
+.live-indicator::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 8px #10b981;
+    animation: pulseLive 1.8s infinite;
+}
+
+@keyframes pulseLive {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.3); opacity: 0.6; }
+}
+
+/* Visual Card Preview Box */
+.card-preview {
+    background: var(--bg-surface, #ffffff);
+    border: 1px solid var(--border-medium, #cbd5e1);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+    transition: all 0.2s ease;
+}
+
+.card-preview .card-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--cyan-500, #0284c7);
+    margin-bottom: 8px;
+    display: block;
+}
+
+.card-preview .card-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary, #0f172a);
+    margin: 0 0 8px 0;
+    line-height: 1.35;
+}
+
+.card-preview .card-route {
+    font-size: 12px;
+    color: var(--text-muted, #64748b);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.card-preview .card-summary {
+    font-size: 13.5px;
+    color: var(--text-secondary, #334155);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.card-preview .card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--text-muted, #64748b);
+    padding-top: 14px;
+    border-top: 1px solid var(--border-subtle, #f1f5f9);
+    margin-top: 14px;
+}
+
+/* Lab Navigation Tabs */
+.lab-tabs {
+    display: flex;
+    gap: 8px;
+    border-bottom: 2px solid var(--border-subtle, #e2e8f0);
+    margin-bottom: 24px;
+}
+
+.lab-tab-btn {
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    color: var(--text-muted, #64748b);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.lab-tab-btn:hover {
+    color: var(--text-primary, #0f172a);
+}
+
+.lab-tab-btn.active {
+    color: var(--primary, #0284c7);
+    border-bottom-color: var(--primary, #0284c7);
+}
+
+/* Code Inspector Box */
+.code-inspector-container {
+    background: #0f172a;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 16px;
+}
+
+.code-inspector-header {
+    display: flex;
+    background: #1e293b;
+    padding: 8px 16px;
+    gap: 12px;
+    border-bottom: 1px solid #334155;
+}
+
+.code-tab-btn {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.code-tab-btn.active {
+    background: #3b82f6;
+    color: #ffffff;
+}
+
+.code-content-block {
+    display: none;
+    padding: 16px;
+    margin: 0;
+    font-family: 'Fira Code', Consolas, Monaco, monospace;
+    font-size: 13px;
+    color: #e2e8f0;
+    line-height: 1.6;
+    overflow-x: auto;
+}
+
+.code-content-block.active {
+    display: block;
+}
+
+/* Dashboard Filter Bar */
+.dashboard-filter-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.filter-pills {
+    display: flex;
+    gap: 6px;
+    background: var(--bg-surface-muted, #f1f5f9);
+    padding: 4px;
+    border-radius: 8px;
+}
+
+.filter-pill {
+    background: none;
+    border: none;
+    padding: 6px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-muted, #64748b);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.filter-pill.active {
+    background: var(--bg-surface, #ffffff);
+    color: var(--text-primary, #0f172a);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.search-input-wrap {
+    position: relative;
+    min-width: 240px;
+}
+
+.search-input-wrap input {
+    width: 100%;
+    padding: 7px 12px 7px 32px;
+    font-size: 13px;
+    border: 1px solid var(--border-medium, #cbd5e1);
+    border-radius: 6px;
+    background: var(--bg-surface, #ffffff);
+    color: var(--text-primary, #0f172a);
+}
+
+.search-input-wrap .search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 13px;
+    color: var(--text-muted, #94a3b8);
+    pointer-events: none;
+}
