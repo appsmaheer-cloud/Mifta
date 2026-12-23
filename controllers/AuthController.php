@@ -115,12 +115,12 @@ class AuthController extends BaseController
             exit;
         }
 
-        $validTier = in_array($tier, ['free', 'pro']) ? $tier : 'free';
+        $validTier = 'free';
         $userId = User::create($name, $email, $password, 'learner', $validTier);
 
         if ($userId) {
             $_SESSION['user_id'] = $userId;
-            $_SESSION['flash_success'] = 'Pendaftaran berhasil! Selamat belajar di LensaLaporan LMS.';
+            $_SESSION['flash_success'] = 'Akun Trial berhasil dibuat! Anda dapat mencoba modul dasar dan kuis gratis.';
             header('Location: ' . page_url('catalog'));
             exit;
         }
@@ -149,39 +149,18 @@ class AuthController extends BaseController
             session_start();
         }
 
-        $targetTier = $_GET['tier'] ?? 'pro';
-        $validTier = in_array($targetTier, ['free', 'pro']) ? $targetTier : 'pro';
-
         $currentUser = User::getCurrentUser();
-        
-        // If guest, auto login as demo member or create demo user
-        if (empty($currentUser['is_logged_in'])) {
-            $member = User::findByEmail('member@lensalaporan.com');
-            if ($member) {
-                $_SESSION['user_id'] = (int)$member['id'];
-                User::updateTier((int)$member['id'], $validTier);
-            }
-        } else {
-            User::updateTier($currentUser['id'], $validTier);
-        }
-
-        $slug = $_GET['slug'] ?? '';
-        $stepId = $_GET['step_id'] ?? '';
-        $redirect = $_GET['redirect'] ?? 'catalog';
-
-        if ($redirect === 'lesson' && !empty($slug)) {
-            $params = ['slug' => $slug];
-            if (!empty($stepId)) $params['step_id'] = $stepId;
-            header('Location: ' . page_url('lesson', $params));
+        if (($currentUser['role'] ?? '') === 'admin' && !empty($_GET['user_id'])) {
+            $targetId = (int)$_GET['user_id'];
+            $targetTier = ($_GET['tier'] ?? 'pro') === 'free' ? 'free' : 'pro';
+            User::updateTier($targetId, $targetTier);
+            $_SESSION['flash_success'] = 'Status langganan member berhasil diperbarui.';
+            header('Location: ' . page_url('catalog'));
             exit;
         }
 
-        if ($redirect === 'course' && !empty($slug)) {
-            header('Location: ' . page_url('course', ['slug' => $slug]));
-            exit;
-        }
-
-        header('Location: ' . page_url($redirect));
+        $_SESSION['flash_info'] = 'Untuk aktivasi Subscribe / Kelas Private, silakan pilih paket atau hubungi Owner.';
+        header('Location: ' . page_url('landing') . '#paket-section');
         exit;
     }
 }

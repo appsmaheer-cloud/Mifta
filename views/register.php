@@ -54,27 +54,16 @@
                 <input type="password" name="password_confirm" minlength="6" placeholder="••••••••" required>
             </label>
 
-            <div style="margin-top: 14px; margin-bottom: 14px;">
-                <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--fg-muted, #64748b); display: block; margin-bottom: 8px;">Pilih Tingkat Akses Awal:</span>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-                    <label style="border: 2px solid var(--accent-green, #10b981); background: rgba(16, 185, 129, 0.05); padding: 10px 12px; border-radius: var(--radius-sm, 6px); cursor: pointer; display: flex; flex-direction: column; gap: 4px;">
-                        <div style="display: flex; align-items: center; justify-content: space-between;">
-                            <span style="font-weight: 700; font-size: 13px; color: var(--fg-main, #0f172a);">Paket Free</span>
-                            <input type="radio" name="tier" value="free" checked>
-                        </div>
-                        <span style="font-size: 11px; color: var(--fg-muted, #64748b);">Gratis Selamanya. Akses modul dasar & Excel fondasi.</span>
-                    </label>
-                    <label style="border: 1px solid var(--border-subtle, #cbd5e1); background: var(--bg-surface-alt, #f8fafc); padding: 10px 12px; border-radius: var(--radius-sm, 6px); cursor: pointer; display: flex; flex-direction: column; gap: 4px;">
-                        <div style="display: flex; align-items: center; justify-content: space-between;">
-                            <span style="font-weight: 700; font-size: 13px; color: var(--accent-cyan, #0284c7);">Paket PRO</span>
-                            <input type="radio" name="tier" value="pro">
-                        </div>
-                        <span style="font-size: 11px; color: var(--fg-muted, #64748b);">Semua modul terbuka + Download Silabus PPT.</span>
-                    </label>
-                </div>
+            <div style="margin-top: 12px; margin-bottom: 14px; padding: 12px 14px; border-radius: 8px; border: 1px solid #bfdbfe; background: #eff6ff; font-size: 12px; color: #1e3a8a; line-height: 1.55;">
+                <strong>Akses Akun Trial Gratis:</strong>
+                <ul style="margin: 6px 0 0 16px; padding: 0;">
+                    <li>Akses silabus &amp; materi pengenalan (Power BI, Excel, SQL)</li>
+                    <li>Coba SQL Quest &amp; Lab Praktik dasar</li>
+                    <li>Ingin akses penuh semua modul atau <strong>Kelas Private</strong>? Upgrade kapan saja setelah masuk.</li>
+                </ul>
             </div>
 
-            <button class="button button-primary button-block" type="submit">Daftar Sekarang & Mulai Belajar</button>
+            <button class="button button-primary button-block" type="submit">Daftar Email &amp; Mulai Trial Gratis</button>
 
             <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border-subtle, #e2e8f0); text-align: center; font-size: 13px; color: var(--fg-muted, #64748b);">
                 Sudah memiliki akun? <a href="<?= page_url('login') ?>" style="font-weight: 700; color: var(--accent-cyan, #0284c7);">Masuk di sini →</a>

@@ -319,8 +319,8 @@
         <div class="pillars-grid">
             <div class="pillar-card">
                 <div class="pillar-icon">🎯</div>
-                <h3>Bebas Teori Berbelit (Anti-AI Slop)</h3>
-                <p>Setiap penjelasan langsung berorientasi pada tujuan keputusan bisnis. Tidak ada ornamen visual palsu atau materi basa-basi.</p>
+                <h3>Fokus Studi Kasus Kerja</h3>
+                <p>Setiap penjelasan langsung berorientasi pada tujuan keputusan bisnis di kantor — terstruktur, ringkas, dan langsung bisa dipraktikkan.</p>
             </div>
             <div class="pillar-card">
                 <div class="pillar-icon">📂</div>
@@ -332,6 +332,59 @@
                 <h3>Interaktif & Berjenjang</h3>
                 <p>Setiap modul memiliki checkpoint pemahaman mandiri dan Lesson Player yang dapat melacak progres pembelajaran Anda secara rapi.</p>
             </div>
+        </div>
+    </div>
+</section>
+
+<!-- Paket Belajar & Profil Owner -->
+<section class="landing-section" id="paket-section" style="background: var(--bg-surface-alt, #f8fafc); border-top: 1px solid var(--border-subtle, #e2e8f0); border-bottom: 1px solid var(--border-subtle, #e2e8f0);">
+    <div class="landing-container">
+        <div class="section-intro">
+            <p class="eyebrow text-cyan">PILIHAN AKSES &amp; BIMBINGAN</p>
+            <h2>Mulai Trial Gratis, Lanjut Subscribe atau Kelas Private</h2>
+            <p>Daftar email untuk mencoba silabus dan kuis interaktif secara gratis. Aktifkan akses penuh atau jadwalkan kelas private langsung bersama Owner.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 28px;">
+            <div class="pillar-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <span class="badge-tier-free" style="display:inline-block;margin-bottom:10px;">TRIAL GRATIS (WAJIB EMAIL)</span>
+                    <h3>Eksplorasi Silabus &amp; Kuis</h3>
+                    <p style="margin-bottom: 12px;">Cocok untuk mencoba alur belajar dan latihan dasar sebelum berlangganan.</p>
+                    <ul style="padding-left: 18px; margin: 0 0 18px; line-height: 1.7; font-size: 14px;">
+                        <li>Akses Modul 1 (Power BI, Excel, SQL)</li>
+                        <li>Akses Trial SQL Quest &amp; Lab Interaktif</li>
+                        <li>Pelacakan progres belajar per akun email</li>
+                    </ul>
+                </div>
+                <a class="button button-secondary" href="<?= page_url('register') ?>">Daftar Email (Trial Gratis)</a>
+            </div>
+
+            <div class="pillar-card" style="border: 2px solid #0284c7; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <span class="badge-tier-pro" style="display:inline-block;margin-bottom:10px;">SUBSCRIBE PRO &amp; PRIVATE</span>
+                    <h3>Silabus Penuh + Praktek Online</h3>
+                    <p style="margin-bottom: 12px;">Akses seluruh materi intensif maupun bimbingan private 1-on-1 / tim perusahaan.</p>
+                    <ul style="padding-left: 18px; margin: 0 0 18px; line-height: 1.7; font-size: 14px;">
+                        <li>Terbuka seluruh <?= (int)$totalModulesCount ?> modul &amp; <?= (int)$totalLessonsCount ?> materi lengkap</li>
+                        <li>Semua level SQL Quest &amp; Lab Praktik Online</li>
+                        <li>Opsi Kelas Private / Corporate Training bersama Owner</li>
+                    </ul>
+                </div>
+                <a class="button button-primary" href="<?= page_url('cv') ?>">Hubungi Owner / Daftar Subscribe →</a>
+            </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; border-radius: 12px; background: var(--bg-surface, #ffffff); border: 1px solid var(--border-subtle, #e2e8f0);">
+            <div style="display: flex; align-items: center; gap: 14px;">
+                <img src="assets/img/profile.png" alt="Muhammad Miftahul Khoiry" style="width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid #0284c7;">
+                <div>
+                    <div style="font-size: 12px; font-weight: 700; color: #0284c7; text-transform: uppercase;">Owner &amp; Lead Instructor</div>
+                    <div style="font-size: 16px; font-weight: 800;">Kiagus Muhammad Miftahul Khoiry</div>
+                    <div style="font-size: 13px; color: var(--fg-muted, #64748b);">Data Analytics, Business Intelligence, Excel Automation &amp; SQL</div>
+                </div>
+            </div>
+            <a class="button button-quiet" href="<?= page_url('cv') ?>">Lihat Profil &amp; Portofolio Owner →</a>
         </div>
     </div>
 </section>
