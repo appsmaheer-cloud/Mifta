@@ -83,6 +83,9 @@ switch ($page) {
     case 'download_ppt':
         (new \App\Controllers\CourseController())->downloadSyllabus();
         break;
+    case 'download_sample':
+        (new \App\Controllers\CourseController())->downloadSample();
+        break;
     case 'complete_all':
         (new \App\Controllers\CourseController())->completeAll();
         break;

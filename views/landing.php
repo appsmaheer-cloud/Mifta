@@ -11,11 +11,16 @@
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/tokens.css">
     <link rel="stylesheet" href="assets/css/app.css">
+    <style>
+        body, h1, h2, h3, h4, p, a, button, input, select, textarea, li {
+            font-family: "Segoe UI Light", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+            font-weight: 300;
+        }
+        strong, b, th { font-weight: 600; }
+        .hero-title { letter-spacing: -0.02em; font-weight: 300; }
+    </style>
 </head>
 <body class="landing-body">
 
@@ -379,9 +384,11 @@
                         <ul id="ds-syllabus" style="margin:0; padding-left:18px; font-size:13.5px; line-height:1.7;"></ul>
                     </div>
                     <div style="display:flex; flex-wrap:wrap; gap:10px;">
-                        <a class="button button-secondary" href="<?= page_url('register') ?>">Coba Modul Awal (Daftar Email)</a>
-                        <a id="ds-private-btn" class="button button-primary" href="<?= page_url('cv') ?>">Teruskan ke Kelas Private →</a>
+                        <a id="ds-csv-btn" class="button button-secondary" href="<?= page_url('download_sample', ['biz' => 'agro', 'role' => 'staff', 'type' => 'csv']) ?>">Download Dataset (.csv)</a>
+                        <a id="ds-sql-btn" class="button button-secondary" href="<?= page_url('download_sample', ['biz' => 'agro', 'role' => 'staff', 'type' => 'sql']) ?>">Download SQL Trial (.sql)</a>
+                        <a id="ds-private-btn" class="button button-primary" href="<?= page_url('cv') ?>">Lanjut Kelas Private →</a>
                     </div>
+                    <small style="color:var(--fg-muted, #64748b); font-size:12px;">Catatan: Download dataset &amp; SQL Trial wajib login email. Download <strong>file PPT asli</strong> khusus member <strong>PRO / Private</strong>.</small>
                 </div>
             </div>
         </div>
@@ -449,6 +456,8 @@
         document.getElementById('ds-cols').textContent = d.cols;
         document.getElementById('ds-goal').innerHTML = '<strong>' + ro.label + ':</strong> ' + ro.goal;
         document.getElementById('ds-syllabus').innerHTML = ro.syl.map(function (s) { return '<li>' + s + '</li>'; }).join('');
+        document.getElementById('ds-csv-btn').href = '<?= page_url('download_sample') ?>&biz=' + encodeURIComponent(b) + '&role=' + encodeURIComponent(r) + '&type=csv';
+        document.getElementById('ds-sql-btn').href = '<?= page_url('download_sample') ?>&biz=' + encodeURIComponent(b) + '&role=' + encodeURIComponent(r) + '&type=sql';
         document.getElementById('ds-private-btn').href = '<?= page_url('cv') ?>&biz=' + encodeURIComponent(d.name) + '&role=' + encodeURIComponent(ro.label);
     }
     document.getElementById('ds-biz').addEventListener('change', renderDs);

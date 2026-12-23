@@ -11,11 +11,15 @@
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/tokens.css">
     <link rel="stylesheet" href="assets/css/app.css">
+    <style>
+        body, h1, h2, h3, h4, button, input, select, textarea {
+            font-family: "Segoe UI Light", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+            font-weight: 300;
+        }
+        strong, b, th { font-weight: 600; }
+    </style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Lewati ke konten</a>
