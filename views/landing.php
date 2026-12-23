@@ -336,6 +336,127 @@
     </div>
 </section>
 
+<!-- Dataset & Silabus per Bisnis & Jabatan -->
+<section class="landing-section" id="dataset-section">
+    <div class="landing-container">
+        <div class="section-intro">
+            <p class="eyebrow text-cyan">RELEVAN DENGAN PEKERJAAN ANDA</p>
+            <h2>Pilih Dataset &amp; Silabus Sesuai Bisnis &amp; Jabatan</h2>
+            <p>Setiap jabatan melihat laporan dari sudut pandang berbeda. Pilih bidang bisnis dan peran Anda untuk melihat contoh dataset, modul latihan awal (Trial), hingga pendampingan Kelas Private.</p>
+        </div>
+
+        <div style="background: var(--bg-surface, #ffffff); border: 1px solid var(--border-subtle, #e2e8f0); border-radius: 14px; padding: 24px; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px;">
+                <div>
+                    <label for="ds-biz" style="display:block; font-size:12px; font-weight:700; text-transform:uppercase; color:var(--fg-muted, #64748b); margin-bottom:6px;">Bidang Bisnis</label>
+                    <select id="ds-biz" style="width:100%; padding:10px 12px; border-radius:8px; border:1px solid var(--border-subtle, #cbd5e1); background:var(--bg-surface, #fff); font-weight:600;">
+                        <option value="agro">Agribisnis, Pabrik &amp; Manufaktur</option>
+                        <option value="retail">Retail, Distribusi &amp; Penjualan</option>
+                        <option value="hrga">HRGA, Umum &amp; Operasional Kantor</option>
+                        <option value="finance">Finance, Accounting &amp; Kas</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="ds-role" style="display:block; font-size:12px; font-weight:700; text-transform:uppercase; color:var(--fg-muted, #64748b); margin-bottom:6px;">Jabatan / Kacamata User</label>
+                    <select id="ds-role" style="width:100%; padding:10px 12px; border-radius:8px; border:1px solid var(--border-subtle, #cbd5e1); background:var(--bg-surface, #fff); font-weight:600;">
+                        <option value="staff">Staff / Admin Pelaksana</option>
+                        <option value="spv">Supervisor / Data Analyst</option>
+                        <option value="mgr">Manager / Pengambil Keputusan</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="ds-preview" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; padding: 18px; border-radius: 10px; background: var(--bg-surface-alt, #f8fafc); border: 1px solid var(--border-subtle, #e2e8f0);">
+                <div>
+                    <div style="font-size:11px; font-weight:700; color:#0284c7; text-transform:uppercase; margin-bottom:6px;">Contoh Dataset Latihan</div>
+                    <h3 id="ds-title" style="margin:0 0 8px; font-size:17px;"></h3>
+                    <p id="ds-cols" style="font-size:13px; color:var(--fg-muted, #64748b); margin:0 0 10px;"></p>
+                    <div id="ds-goal" style="font-size:13px; padding:10px 12px; border-radius:8px; background:var(--bg-surface, #fff); border-left:3px solid #0284c7;"></div>
+                </div>
+                <div style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+                    <div>
+                        <div style="font-size:11px; font-weight:700; color:#059669; text-transform:uppercase; margin-bottom:6px;">Silabus &amp; Modul Awal (Trial)</div>
+                        <ul id="ds-syllabus" style="margin:0; padding-left:18px; font-size:13.5px; line-height:1.7;"></ul>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                        <a class="button button-secondary" href="<?= page_url('register') ?>">Coba Modul Awal (Daftar Email)</a>
+                        <a id="ds-private-btn" class="button button-primary" href="<?= page_url('cv') ?>">Teruskan ke Kelas Private →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+(function () {
+    var DATA = {
+        agro: {
+            name: 'Agribisnis, Pabrik & Manufaktur',
+            dataset: 'Laporan Produksi Harian, Rendemen & Downtime Mesin (CSV/Excel)',
+            cols: 'Kolom utama: tanggal, shift, unit_mesin, tonase_masuk, hasil_produksi, jam_downtime, status_target'
+        },
+        retail: {
+            name: 'Retail, Distribusi & Penjualan',
+            dataset: 'Transaksi Penjualan Cabang, Margin & Perputaran Stok (CSV/SQL)',
+            cols: 'Kolom utama: no_faktur, tanggal, cabang, kategori_sku, qty_terjual, omzet, hpp, stok_akhir'
+        },
+        hrga: {
+            name: 'HRGA, Umum & Operasional Kantor',
+            dataset: 'Rekap Kehadiran, Permintaan ATK, Kendaraan & Fasilitas (Excel/SQL)',
+            cols: 'Kolom utama: nik, departemen, jenis_layanan, tanggal_pengajuan, sla_jam, biaya_operasional, status'
+        },
+        finance: {
+            name: 'Finance, Accounting & Kas',
+            dataset: 'Mutasi Kas Harian, Realisasi Budget vs Aktual & Aging Piutang',
+            cols: 'Kolom utama: kode_akun, cost_center, periode, anggaran, realisasi, selisih_pct, status_jatuh_tempo'
+        }
+    };
+    var ROLES = {
+        staff: {
+            label: 'Staff / Admin Pelaksana',
+            goal: 'Fokus Kacamata User: Mengolah input harian yang berantakan menjadi tabel bersih bebas salah ketik & siap rekap cepat.',
+            syl: [
+                'Modul 1 (Trial): Standarisasi Tabel & Validasi Data Excel',
+                'Modul 2 (Trial): Lookup & Rekap Otomatis Tanpa Copy-Paste',
+                'Lanjutan (Private): Template Kerja Harian Khusus Jabatan Anda'
+            ]
+        },
+        spv: {
+            label: 'Supervisor / Data Analyst',
+            goal: 'Fokus Kacamata User: Menggabungkan banyak sumber data (Excel + SQL) dan menemukan anomali sebelum dilaporkan ke atasan.',
+            syl: [
+                'Modul 1 (Trial): Query SQL Dasar & Penggabungan Tabel (JOIN)',
+                'Modul 2 (Trial): Pemodelan Relasi & Pivot KPI Mingguan',
+                'Lanjutan (Private): Otomasi Laporan & Studi Kasus Tim Anda'
+            ]
+        },
+        mgr: {
+            label: 'Manager / Pengambil Keputusan',
+            goal: 'Fokus Kacamata User: Membaca ringkasan eksekutif 1 halaman (KPI, tren, deviasi target) dalam 30 detik.',
+            syl: [
+                'Modul 1 (Trial): Membaca Struktur Dashboard & KPI Bisnis',
+                'Modul 2 (Trial): Drill-Down Masalah di Power BI Desktop',
+                'Lanjutan (Private): Desain Dashboard Eksekutif Perusahaan Anda'
+            ]
+        }
+    };
+    function renderDs() {
+        var b = document.getElementById('ds-biz').value;
+        var r = document.getElementById('ds-role').value;
+        var d = DATA[b], ro = ROLES[r];
+        document.getElementById('ds-title').textContent = d.dataset;
+        document.getElementById('ds-cols').textContent = d.cols;
+        document.getElementById('ds-goal').innerHTML = '<strong>' + ro.label + ':</strong> ' + ro.goal;
+        document.getElementById('ds-syllabus').innerHTML = ro.syl.map(function (s) { return '<li>' + s + '</li>'; }).join('');
+        document.getElementById('ds-private-btn').href = '<?= page_url('cv') ?>&biz=' + encodeURIComponent(d.name) + '&role=' + encodeURIComponent(ro.label);
+    }
+    document.getElementById('ds-biz').addEventListener('change', renderDs);
+    document.getElementById('ds-role').addEventListener('change', renderDs);
+    renderDs();
+})();
+</script>
+
 <!-- Paket Belajar & Profil Owner -->
 <section class="landing-section" id="paket-section" style="background: var(--bg-surface-alt, #f8fafc); border-top: 1px solid var(--border-subtle, #e2e8f0); border-bottom: 1px solid var(--border-subtle, #e2e8f0);">
     <div class="landing-container">
